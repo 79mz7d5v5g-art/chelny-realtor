@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Игорь Григорьевич — риелтор, Набережные Челны</title>
+<meta name="description" content="Недвижимость в Набережных Челнах: покупка, продажа, обмен, ипотека, участки в Сидоровке, ремонт. Честно и без лишней суеты.">
+<style>
+  :root {
+    --dark:#0e2433; --teal:#12384a; --gold:#c9a45c; --green:#22c55e;
+    --purple:#8b5cf6; --tg:#2aabee; --vk:#0077ff; --ink:#1e2a32; --soft:#f4f1ea;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',Arial,sans-serif; color:var(--ink); background:var(--soft); }
+  a { text-decoration:none; }
+  /* Шапка */
+  header { background:var(--dark); color:#fff; padding:14px 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:10; }
+  .brand { font-weight:700; font-size:18px; }
+  .brand span { color:var(--gold); }
+  .contacts { display:flex; gap:8px; flex-wrap:wrap; }
+  .pill { padding:9px 16px; border-radius:24px; color:#fff; font-size:14px; font-weight:600; transition:.2s; }
+  .pill:hover { transform:translateY(-2px); filter:brightness(1.1); }
+  .p-wa { background:var(--green); } .p-max { background:var(--purple); }
+  .p-tg { background:var(--tg); } .p-vk { background:var(--vk); }
+  .p-call { background:#2c4457; }
+  /* Герой */
+  .hero { background:repeating-linear-gradient(115deg,var(--teal) 0 42px,#144257 42px 84px); color:#fff; text-align:center; padding:90px 6% 80px; }
+  .hero h1 { font-size:clamp(26px,4vw,44px); max-width:900px; margin:0 auto 22px; line-height:1.3; }
+  .hero p { font-size:clamp(15px,2vw,19px); color:#cfe0ea; max-width:640px; margin:0 auto 34px; line-height:1.6; }
+  .btn-big { display:inline-block; background:var(--green); color:#fff; font-weight:700; font-size:18px; padding:16px 38px; border-radius:34px; box-shadow:0 6px 20px rgba(34,197,94,.35); transition:.2s; }
+  .btn-big:hover { transform:translateY(-2px); }
+  /* Секции */
+  section { padding:64px 5%; }
+  .tag { display:inline-block; background:var(--gold); color:#fff; font-size:12px; letter-spacing:1px; padding:5px 14px; border-radius:14px; margin-bottom:12px; }
+  h2 { font-size:clamp(24px,3vw,34px); margin-bottom:10px; }
+  .sub { color:#5a6b75; margin-bottom:34px; max-width:640px; }
+  /* Объекты */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+  .card { background:#fff; border-radius:14px; padding:24px; box-shadow:0 3px 14px rgba(20,40,60,.08); }
+  .card .t { color:#5a6b75; font-size:14px; margin-bottom:10px; }
+  .card .price { font-size:24px; font-weight:800; color:var(--dark); }
+  .card .d { color:#5a6b75; font-size:14px; margin-top:8px; line-height:1.5; }
+  .note { text-align:center; color:#8a97a0; font-size:13px; margin-top:28px; }
+  /* Калькулятор */
+  .calc { background:#fff; border-radius:16px; padding:32px; max-width:640px; margin:0 auto; box-shadow:0 3px 14px rgba(20,40,60,.08); }
+  .calc label { display:block; font-size:14px; color:#5a6b75; margin:16px 0 6px; }
+  .calc input[type=range] { width:100%; }
+  .calc .val { font-weight:700; color:var(--dark); }
+  .rates { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .rates button { padding:9px 16px; border-radius:22px; border:1.5px solid #cfd8dd; background:#fff; cursor:pointer; font-size:14px; }
+  .rates button.on { background:var(--dark); color:#fff; border-color:var(--dark); }
+  .pay { margin-top:26px; background:var(--soft); border-radius:12px; padding:20px; text-align:center; }
+  .pay .sum { font-size:32px; font-weight:800; color:var(--dark); }
+  .calc .disclaimer { font-size:12px; color:#8a97a0; margin-top:18px; line-height:1.5; }
+  /* Банки */
+  .banks { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .bank { background:#fff; padding:14px 26px; border-radius:12px; font-weight:700; color:var(--dark); box-shadow:0 3px 10px rgba(20,40,60,.07); }
+  /* Рынок и идеи */
+  .ideas { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; max-width:1100px; margin:0 auto; }
+  .idea { background:#fff; border-radius:14px; padding:26px; box-shadow:0 3px 14px rgba(20,40,60,.08); }
+  .idea .ico { font-size:30px; margin-bottom:10px; }
+  .idea b { display:block; margin-bottom:8px; color:var(--dark); }
+  .idea p { font-size:14px; line-height:1.6; color:#41525c; }
+  /* Сидоровка */
+  .sid { background:linear-gradient(120deg,var(--dark),var(--teal)); color:#fff; border-radius:18px; max-width:1100px; margin:0 auto; padding:44px 8%; }
+  .sid h2 { color:var(--gold); }
+  .sid p { color:#d7e4ec; line-height:1.7; margin-top:14px; }
+  .sid .btn-tg { display:inline-block; margin-top:24px; background:var(--tg); color:#fff; font-weight:700; padding:13px 30px; border-radius:28px; }
+  /* Отзывы */
+  .reviews { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+  .rev { background:#fff; border-radius:14px; padding:26px; box-shadow:0 3px 14px rgba(20,40,60,.08); }
+  .ava { width:46px; height:46px; border-radius:50%; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; float:left; margin-right:14px; }
+  .rev .who b { display:block; }
+  .rev .who span { font-size:13px; color:#8a97a0; }
+  .stars { color:#f5b301; letter-spacing:2px; clear:both; padding-top:12px; }
+  .rev p { clear:both; padding-top:8px; font-size:14px; line-height:1.6; color:#41525c; }
+  /* Контакты */
+  .cta { background:var(--dark); color:#fff; text-align:center; }
+  .cta h2 { color:#fff; }
+  .cta p { color:#cfe0ea; max-width:560px; margin:0 auto 30px; }
+  .tel-big { display:inline-block; font-size:clamp(24px,4vw,36px); font-weight:800; color:#fff; margin-bottom:28px; }
+  .cta .row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  footer { background:#0a1c28; color:#7f95a3; text-align:center; font-size:13px; padding:22px 5%; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Игорь Григорьевич · риелтор <span>Челны</span></div>
+  <nav class="contacts">
+    <a class="pill p-wa" href="https://wa.me/79172827875?text=Здравствуйте,%20Игорь!%20Пишу%20с%20вашего%20сайта.%20Хочу%20обсудить%20недвижимость." target="_blank">WhatsApp</a>
+    <a class="pill p-max" href="https://max.ru/u/f9LHodD0cOKf0PVxtQcNBR7DeliejJt8C1ULmoeE84uBi_bGKUU6tOzXk_Y" target="_blank">MAX</a>
+    <a class="pill p-tg" href="https://t.me/igor_kvartira_chelny" target="_blank">Telegram</a>
+    <a class="pill p-vk" href="https://vk.com/id662988248" target="_blank">ВКонтакте</a>
+    <a class="pill p-call" href="tel:+79172827875">Позвонить</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Помогаю купить, продать и подобрать жильё — честно и без лишней суеты</h1>
+  <p>Новостройки и вторичка, обмены с доплатой, участки в Сидоровке, ипотека, строительство и ремонт квартир. Один звонок — и задача уже решается.</p>
+  <a class="btn-big" href="https://wa.me/79172827875?text=Здравствуйте,%20Игорь!%20Пишу%20с%20вашего%20сайта.%20Хочу%20обсудить%20недвижимость." target="_blank">Написать в WhatsApp</a>
+</div>
+
+<section>
+  <div class="tag">ОБЪЕКТЫ</div>
+  <h2>Сейчас в работе</h2>
+  <p class="sub">Живые варианты, которые я лично проверял. Что-то из этого может уйти уже на этой неделе.</p>
+  <div class="cards">
+    <div class="card"><div class="t">1-комнатная · новый город</div><div class="price">3,35 млн ₽</div><div class="d">33 м² · 62 комплекс · свежий ремонт, остаётся техника</div></div>
+    <div class="card"><div class="t">2-комнатная · пос. ГЭС</div><div class="price">4,2 млн ₽</div><div class="d">52 м² · тёплая панель · окна во двор, рядом школа и сад</div></div>
+    <div class="card"><div class="t">3-комнатная · 28 комплекс</div><div class="price">5,9 млн ₽</div><div class="d">65 м² · просторная планировка · балкон, парковка во дворе</div></div>
+    <div class="card"><div class="t">Дом · Сидоровка</div><div class="price">по запросу</div><div class="d">участки и дома под ИЖС · коммуникации, документы проверяю лично</div></div>
+  </div>
+  <p class="note">Цены и состав объектов ориентировочные — актуальные варианты пришлю в WhatsApp, MAX или Telegram по запросу.</p>
+</section>
+
+<section>
+  <div class="tag">ИПОТЕКА</div>
+  <h2>Калькулятор платежа</h2>
+  <p class="sub">Прикиньте ежемесячный платёж за 10 секунд — а точные условия под вашу ситуацию подберу на консультации.</p>
+  <div class="calc">
+    <label>Стоимость квартиры, ₽ — <span class="val" id="vPrice">4 000 000</span></label>
+    <input type="range" id="price" min="1000000" max="15000000" step="100000" value="4000000" oninput="calc()">
+    <label>Первоначальный взнос, ₽ — <span class="val" id="vDown">800 000</span></label>
+    <input type="range" id="down" min="0" max="10000000" step="50000" value="800000" oninput="calc()">
+    <label>Срок, лет — <span class="val" id="vYears">20</span></label>
+    <input type="range" id="years" min="3" max="30" step="1" value="20" oninput="calc()">
+    <label>Ставка (программы-ориентиры)</label>
+    <div class="rates">
+      <button id="r6" class="on" onclick="setRate(6,this)">Семейная ~6%</button>
+      <button id="r19" onclick="setRate(19,this)">Рыночная ~19%</button>
+      <button id="rc" onclick="setRate(12,this)">Своя ставка</button>
+    </div>
+    <div class="pay"><div>Ежемесячный платёж</div><div class="sum" id="pay">— ₽</div></div>
+    <p class="disclaimer">Расчёт предварительный, без страховки и банковских комиссий. Ставки льготных программ меняются — актуальные условия уточняйте на день обращения, подберу варианты под ваш доход.</p>
+  </div>
+</section>
+
+<section>
+  <div class="tag">СОПРОВОЖДЕНИЕ</div>
+  <h2>Банки, с которыми работаем</h2>
+  <p class="sub">Подберу программу под ваш случай и сопроводим заявку до одобрения — вы не бегаете по отделениям сами.</p>
+  <div class="banks">
+    <div class="bank">Сбербанк</div><div class="bank">ВТБ</div><div class="bank">Газпромбанк</div>
+    <div class="bank">Альфа-Банк</div><div class="bank">Ак Барс Банк</div><div class="bank">РНКБ</div>
+  </div>
+</section>
+
+<section>
+  <div class="tag">АНАЛИТИКА</div>
+  <h2>Рынок и идеи</h2>
+  <div class="ideas" style="margin-top:30px;">
+    <div class="idea"><div class="ico">🏗️</div><b>Новостройки</b><p>В Челнах много готового и достраиваемого жилья — бывают честные цены без «перегретого» рынка. Разбираю, где застройщик надёжный, а где ждать сдачи.</p></div>
+    <div class="idea"><div class="ico">🔑</div><b>Льготные программы</b><p>Семейная ипотека всё ещё работает — для семей с детьми это часто платёж ниже аренды. Проверим, подходите ли вы, и посчитаем экономию.</p></div>
+    <div class="idea"><div class="ico">🏠</div><b>Сидоровка</b><p>Земля под ИЖС — самый доступный способ получить жильё «под себя». Помогаю с проверкой участка, коммуникаций и документов.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sid">
+    <div class="tag">СИДОРОВКА</div>
+    <h2>Знаю Сидоровку в лицо</h2>
+    <p>Сидоровка — особая территория: участки, частные дома, свои правила по коммуникациям и межеванию. Я работаю с этим районом постоянно: знаю, где спокойные улицы, что с водой и светом, какие документы запросить у продавца и как не переплатить. Если думаете о доме или участке — начните с короткой консультации, это бесплатно.</p>
+    <a class="btn-tg" href="https://t.me/igor_kvartira_chelny" target="_blank">Написать в Telegram</a>
+  </div>
+</section>
+
+<section>
+  <div class="tag">ОТЗЫВЫ</div>
+  <h2>Что говорят клиенты</h2>
+  <div class="reviews" style="margin-top:30px;">
+    <div class="rev"><div class="ava">М</div><div class="who"><b>Марина</b><span>покупка 1-комнатной</span></div><div class="stars">★★★★★</div><p>Игорь вёл сделку от просмотра до ключей: сам проверил документы и торговался с застройщиком. Купила квартиру дешевле, чем изначально называли. Рекомендую!</p></div>
+    <div class="rev"><div class="ava">П</div><div class="who"><b>Павел</b><span>продажа и обмен</span></div><div class="stars">★★★★★</div><p>Продавали двушку и сразу подбирали трёшку с доплатой. Игорь разрулил встречные сделки и сроки так, что мы не остались без жилья ни на день.</p></div>
+    <div class="rev"><div class="ava">Д</div><div class="who"><b>Дмитрий</b><span>ремонт квартиры</span></div><div class="stars">★★★★★</div><p>Обратился по объявлению — приглянулся подход без лишних слов. Ремонт в новостройке сделали в срок и в бюджете. По недвижимости тоже теперь только к нему.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="tag">КОНТАКТЫ</div>
+  <h2>Бесплатная консультация</h2>
+  <p>Расскажите, что ищете — отвечу, посчитаю варианты и подскажу, с чего начать. Без навязывания: просто полезный разговор.</p>
+  <a class="tel-big" href="tel:+79172827875">+7 (917) 282-78-75</a>
+  <div class="row">
+    <a class="pill p-wa" href="https://wa.me/79172827875?text=Здравствуйте,%20Игорь!%20Хочу%20бесплатную%20консультацию%20по%20недвижимости." target="_blank">WhatsApp — бесплатная консультация</a>
+    <a class="pill p-max" href="https://max.ru/u/f9LHodD0cOKf0PVxtQcNBR7DeliejJt8C1ULmoeE84uBi_bGKUU6tOzXk_Y" target="_blank">MAX</a>
+    <a class="pill p-tg" href="https://t.me/igor_kvartira_chelny" target="_blank">Telegram</a>
+    <a class="pill p-vk" href="https://vk.com/id662988248" target="_blank">ВКонтакте</a>
+    <a class="pill p-call" href="tel:+79172827875">Позвонить</a>
+  </div>
+</section>
+
+<footer>Игорь Григорьевич · риелтор, Набережные Челны · покупка, продажа, ипотека, строительство и ремонт квартир · © 2026</footer>
+
+<script>
+let rate = 6;
+function setRate(r, btn) {
+  rate = r;
+  document.querySelectorAll('.rates button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  calc();
+}
+function fmt(n) { return n.toLocaleString('ru-RU'); }
+function calc() {
+  const p = +document.getElementById('price').value;
+  let d = +document.getElementById('down').value;
+  if (d > p * 0.9) d = p * 0.9;
+  const y = +document.getElementById('years').value;
+  document.getElementById('vPrice').textContent = fmt(p);
+  document.getElementById('vDown').textContent = fmt(d);
+  document.getElementById('vYears').textContent = y;
+  const loan = Math.max(p - d, 0);
+  const m = rate / 100 / 12, n = y * 12;
+  const pay = m > 0 ? loan * m * Math.pow(1 + m, n) / (Math.pow(1 + m, n) - 1) : loan / n;
+  document.getElementById('pay').textContent = Math.round(pay).toLocaleString('ru-RU') + ' ₽';
+}
+calc();
+</script>
+</body>
+</html>
