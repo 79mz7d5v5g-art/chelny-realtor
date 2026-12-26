@@ -186,6 +186,19 @@
     text-shadow:0 1px 0 rgba(255,255,255,.9);margin:0 0 10px;}
   #services .sv-head .subtitle{margin:0;color:#232f38;font-size:1.15rem;font-weight:600;text-align:center;}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115892435', 'ym');
+
+    ym(115892435, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115892435" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -193,6 +206,14 @@
   <nav class="nav">
     <div class="logo">🏡 Игорь Григорьевич</div>
     <button class="burger" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+<script>
+document.querySelectorAll('.links a').forEach(function(a){
+  a.addEventListener('click', function(){
+    var l = document.querySelector('.links');
+    if (l) l.classList.remove('open');
+  });
+});
+</script>
     <div class="links">
       <a href="#services">Услуги</a>
       <a href="#about">Обо мне</a>
@@ -286,7 +307,7 @@
 <h3>Квартиры от застройщика — ЖК «Светлая поляна»</h3>
 <div class="price">от 6 555 405 ₽ · свободны 90 квартир</div>
 <p>г. Набережные Челны, пр-кт Чулман, 61-й микрорайон. Застройщик — ООО СЗ «Челны-Град НЧ». Два кирпичных дома высокой степени готовности: сдача — первый квартал 2027 года. В продаже 1-к (40,3–45,3 м²), 2-к (52,4–72,7 м²) и 3-к (83,3 м²): 11 планировок, этажи с 1-го по 6-й, квартиры с видом во двор и на панорамы города. Работаю напрямую с застройщиком — цены по официальному прайсу, помогу с выбором планировки и ипотекой.</p>
-<p><a href="svetlaya-polyana.html" rel="noopener">Актуальный прайс и свободные квартиры →</a></p>
+<p><a onclick="ym(115892435,'reachGoal','svetlaya_open')" href="svetlaya-polyana.html" rel="noopener">Актуальный прайс и свободные квартиры →</a></p>
 </div>
 </div>
 
@@ -330,7 +351,7 @@
 <section id='price' style='background:var(--card);'>
 <div class='container'>
 <h2>ЖК «Светлая поляна» — свободные квартиры — актуальный прайс</h2>
-<p class='subtitle'>Цены застройщика по официальному прайсу от 16.12.2026 — все 90 свободных квартир в домах Д1 и Д2. Список обновляю по мере продаж. Нажмите на планировку, чтобы увидеть квартиры.</p><p><a href="svetlaya-polyana.html" rel="noopener" style="color:#2f6fed;font-weight:600">Открыть страницу ЖК «Светлая поляна»: полный прайс, ответы на вопросы, связь в один клик →</a></p>
+<p class='subtitle'>Цены застройщика по официальному прайсу от 16.12.2026 — все 90 свободных квартир в домах Д1 и Д2. Список обновляю по мере продаж. Нажмите на планировку, чтобы увидеть квартиры.</p><p><a onclick="ym(115892435,'reachGoal','svetlaya_open')" href="svetlaya-polyana.html" rel="noopener" style="color:#2f6fed;font-weight:600">Открыть страницу ЖК «Светлая поляна»: полный прайс, ответы на вопросы, связь в один клик →</a></p>
 <h3 class='house-title'>Дом Д1 — выберите планировку</h3>
 <div class='pills pills-Д1'>
 <details class='pill'><summary class='pill-sum'>1В · 43,27 м² · от 6 555 405 ₽ · свободно 2</summary><div class='apt-list'><div class='apt-row'><span class='apt-desc'>№ 9 · 3 этаж · подъезд 1 · 43,27 м²</span><span class='apt-price'>6 555 405 ₽</span><a class='apt-btn' href='https://max.ru/u/f9LHodD0cOKf0PVxtQcNBR7DeliejJt8C1ULmoeE84uBi_bGKUU6tOzXk_Y' target='_blank' rel='noopener'>Написать</a></div>
@@ -1051,9 +1072,9 @@ ipCalc();
         <div class="contact-info">
           <h2 style="text-align:left;color:#16181a;">Свяжитесь со мной</h2>
           <p>Первичный осмотр и оценка объекта — бесплатно.</p>
-          <p>📞 <a href="tel:+79172827875">+7 (917) 282-78-75</a> · WhatsApp: @igor_kvartira · Telegram: @igor_kvartira</p>
+          <p>📞 <a onclick="ym(115892435,'reachGoal','call')" href="tel:+79172827875">+7 (917) 282-78-75</a> · WhatsApp: @igor_kvartira · Telegram: @igor_kvartira</p>
           <div class="messenger-buttons">
-            <a class="msg-btn whatsapp" href="https://wa.me/79172827875" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a onclick="ym(115892435,'reachGoal','whatsapp')" class="msg-btn whatsapp" href="https://wa.me/79172827875" target="_blank" rel="noopener">💬 WhatsApp</a>
             <a class="msg-btn telegram" href="https://t.me/igor_kvartira" target="_blank" rel="noopener">✈️ Telegram</a>
             <a class="msg-btn max" href="https://max.ru/u/f9LHodD0cOKf0PVxtQcNBR7DeliejJt8C1ULmoeE84uBi_bGKUU6tOzXk_Y" target="_blank" rel="noopener">🟣 MAX</a>
             <a class="msg-btn vk" href="https://vk.ru/igor_kvartira_chelny" target="_blank" rel="noopener">🔵 ВКонтакте</a>
@@ -1153,8 +1174,8 @@ ipCalc();
   }
 </style>
 <div class="mobile-bar">
-  <a class="call" href="tel:+79172827875">📞 Позвонить</a>
-  <a class="wa" href="https://wa.me/79172827875?text=Здравствуйте!%20Хочу%20консультацию%20по%20квартире" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a onclick="ym(115892435,'reachGoal','call')" class="call" href="tel:+79172827875">📞 Позвонить</a>
+  <a onclick="ym(115892435,'reachGoal','whatsapp')" class="wa" href="https://wa.me/79172827875?text=Здравствуйте!%20Хочу%20консультацию%20по%20квартире" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 </body>
 </html>
